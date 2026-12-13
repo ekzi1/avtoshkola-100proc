@@ -194,7 +194,6 @@ input[type=range]{accent-color:#F5C518}
     <a href="#top" class="brand-badge" aria-label="На главную"><span class="brand-symbol"><img src="assets/brand-mark.png" alt="100%"><span class="brand-road" aria-hidden="true"></span></span></a>
     <span class="contact-address">г. Псков, Рижский проспект, д. 74, пом. 1004</span>
     <a class="contact-phone" href="tel:+79113988999">+7 911 398-89-99</a>
-    <a class="contact-signup" href="#signup">Записаться</a>
   </div>
 </div>
 <header class="site-header">
@@ -205,7 +204,6 @@ input[type=range]{accent-color:#F5C518}
         <a href="#price" style="color:#C9C9CE" style-hover="color:#F5C518">Стоимость</a>
         <a href="#quiz" style="color:#C9C9CE" style-hover="color:#F5C518">Тест ПДД</a>
         <a href="#reviews" style="color:#C9C9CE" style-hover="color:#F5C518">Отзывы</a>
-        <a href="#docs" style="color:#C9C9CE" style-hover="color:#F5C518">Сведения</a>
         <a href="#contacts" style="color:#C9C9CE" style-hover="color:#F5C518">Контакты</a>
       </nav>
   </div>
@@ -251,7 +249,7 @@ input[type=range]{accent-color:#F5C518}
       <h1 class="hero-title">Уверенность за&nbsp;рулём — <span style="color:#F5C518;text-shadow:0 0 40px rgba(245,197,24,0.45)">на&nbsp;100%</span></h1>
       <p class="hero-description">Поможем сделать первый шаг к самостоятельному вождению — от знакомства с автомобилем до подготовки к экзамену в ГИБДД.</p>
       <div class="hero-actions">
-        <a href="#signup" class="hero-action-primary" style-hover="background:#FFD84A;color:#0A0A0B;transform:translateY(-2px)">Записаться онлайн</a>
+        <!-- Записаться онлайн (блок записи удалён) -->
         <a href="#price" class="hero-action-secondary" style-hover="border-color:#F5C518;color:#F5C518">Рассчитать цену</a>
       </div>
     </div>
@@ -392,7 +390,7 @@ input[type=range]{accent-color:#F5C518}
             <button onClick="{{ stepNext }}" style="border:none;background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:14px 20px;border-radius:10px;cursor:pointer" style-hover="background:#FFD84A">Следующий этап →</button>
           </sc-if>
           <sc-if value="{{ stepIsLast }}" hint-placeholder-val="{{ false }}">
-            <a href="#signup" style="background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:14px 20px;border-radius:10px" style-hover="background:#FFD84A;color:#0A0A0B">Начать обучение</a>
+            <!-- Начать обучение (блок записи удалён) -->
           </sc-if>
         </div>
       </div>
@@ -470,7 +468,6 @@ input[type=range]{accent-color:#F5C518}
             <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Дополнительное вождение — 2 000 ₽</span>
             <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Автомобиль на пересдачу — 3 000 ₽</span>
           </div>
-          <a href="#signup" style="text-align:center;background:#F5C518;color:#0A0A0B;font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;padding:22px;border-radius:12px" style-hover="background:#FFD84A;color:#0A0A0B">Записаться с этим расчётом</a>
         </div>
       </div>
     </div>
@@ -552,7 +549,6 @@ input[type=range]{accent-color:#F5C518}
         <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(56px,8vw,96px);line-height:1;letter-spacing:-0.04em">{{ score }}<span style="color:#6E6E75">/3</span></div>
         <p style="margin:0;color:#C9C9CE;font-size:16px;line-height:1.6">{{ scoreText }}</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
-          <a href="#signup" style="background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:16px 22px;border-radius:10px" style-hover="background:#FFD84A;color:#0A0A0B">Записаться</a>
           <button onClick="{{ qReset }}" style="border:1px solid rgba(255,255,255,0.18);background:transparent;color:#F2F2F2;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:16px 22px;border-radius:10px;cursor:pointer" style-hover="border-color:#F5C518;color:#F5C518">Пройти ещё раз</button>
         </div>
       </sc-if>
@@ -623,6 +619,7 @@ input[type=range]{accent-color:#F5C518}
   </div>
 </section>
 
+<!-- Блок записи в группу отключён (форма демонстрационная, запись по телефону)
 <section id="signup" data-screen-label="09 Signup" style="scroll-margin-top:80px">
   <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px) clamp(40px,5vw,72px)">
     <div style="position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(90% 120% at 100% 100%,#3B3004 0%,#26262A 55%);border:1px solid rgba(245,197,24,0.4);padding:clamp(26px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(28px,5vw,64px);align-items:center;box-shadow:0 30px 80px rgba(245,197,24,0.12)">
@@ -656,9 +653,10 @@ input[type=range]{accent-color:#F5C518}
     </div>
   </div>
 </section>
-
+-->
 <div aria-hidden="true" style="position:relative;height:0;z-index:0;pointer-events:none"><div style="position:absolute;left:12%;top:-170px;width:400px;max-width:55vw;height:340px;background:radial-gradient(closest-side,rgba(245,197,24,0.05),rgba(245,197,24,0) 100%)"></div></div>
 
+<!-- Секция "Сведения об организации" (документы) отключена: документы появятся позже
 <section id="docs" data-screen-label="10 Docs" style="scroll-margin-top:80px;background:linear-gradient(180deg,#1C1C1F 0%,#232327 160px,#232327 calc(100% - 160px),#1C1C1F 100%)">
   <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,5vw,72px);align-items:start">
     <div data-reveal="" style="display:flex;flex-direction:column;gap:20px">
@@ -688,7 +686,7 @@ input[type=range]{accent-color:#F5C518}
     </div>
   </div>
 </section>
-
+-->
 <div aria-hidden="true" style="position:relative;height:0;z-index:0;pointer-events:none"><div style="position:absolute;right:6%;top:-140px;width:500px;max-width:60vw;height:280px;mask-image:linear-gradient(to bottom,#000 0%,transparent 50%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 50%);background:radial-gradient(closest-side,rgba(255,176,64,0.045),rgba(255,176,64,0) 100%)"></div></div>
 
 <section id="contacts" data-screen-label="11 Contacts" class="final-contact-section" style="scroll-margin-top:80px">
@@ -704,13 +702,12 @@ input[type=range]{accent-color:#F5C518}
         <a class="footer-contact-line" href="tel:+79113988999"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 2 2.3z"/></svg><span>+7 911 398-89-99</span></a>
         <div class="footer-contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>г. Псков, Рижский проспект, д. 74, пом. 1004</span></div>
       </div>
-      <nav class="footer-col" aria-label="Разделы сайта"><h3 class="footer-heading">Разделы</h3><div class="footer-links"><a href="#services">Услуги</a><a href="#path">Обучение</a><a href="#price">Стоимость</a><a href="#quiz">Тест ПДД</a><a href="#reviews">Отзывы</a><a href="#docs">Сведения</a></div></nav>
-      <div class="footer-col"><h3 class="footer-heading">Запись на обучение</h3>
-        <a class="footer-action" href="#signup"><span>Записаться на обучение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <nav class="footer-col" aria-label="Разделы сайта"><h3 class="footer-heading">Разделы</h3><div class="footer-links"><a href="#services">Услуги</a><a href="#path">Обучение</a><a href="#price">Стоимость</a><a href="#quiz">Тест ПДД</a><a href="#reviews">Отзывы</a></div></nav>
+      <div class="footer-col"><h3 class="footer-heading">Карта</h3>
         <a class="footer-action footer-action-map" href="https://yandex.ru/maps/?text=%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%2C%20%D0%A0%D0%B8%D0%B6%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2074" target="_blank" rel="noopener noreferrer"><span>Открыть на Яндекс Картах</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
-    <div class="footer-legal"><span>© 2026 Автошкола «100%»</span><a href="#">Политика конфиденциальности</a><a href="#">Пользовательское соглашение</a></div>
+    <div class="footer-legal"><span>© 2026 Автошкола «100%»</span></div>
   </footer>
   <sc-if value="{{ showStickyBar }}" hint-placeholder-val="{{ false }}"><div style="height:84px"></div></sc-if>
 </section>
@@ -718,7 +715,6 @@ input[type=range]{accent-color:#F5C518}
 <sc-if value="{{ showStickyBar }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:8px;padding:8px;background:rgba(20,20,22,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:16px">
     <a href="tel:+79113988999" style="flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);color:#F2F2F2;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase">Позвонить</a>
-    <a href="#signup" style="flex:1.4;display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase">Записаться</a>
   </div>
 </sc-if>
 
