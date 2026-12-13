@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<title>Автошкола «100%» — Псков</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 </head>
@@ -24,27 +25,181 @@ input[type=range]{accent-color:#F5C518}
 @keyframes lane{to{background-position:0 120px}}
 @keyframes grid{to{background-position:0 64px,0 0}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.gallery-photo{position:relative;overflow:hidden;border-radius:18px;background:#26262A;border:1px solid rgba(255,255,255,.06);isolation:isolate}
+.gallery-wide{grid-column:span 5;aspect-ratio: 4/3}
+.gallery-portrait{grid-column:span 2;aspect-ratio:3/4}
+.gallery-photo img{transition:transform .35s ease}
+.gallery-photo:hover img{transform:scale(1.035)}
+.gallery-caption{position:absolute;inset:auto 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-family:Unbounded,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;pointer-events:none}
+@media(max-width:720px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery-wide{grid-column:span 2}.gallery-portrait{grid-column:span 1}.gallery-portrait:last-child{grid-column:span 2;aspect-ratio:4/3}.gallery-portrait:last-child img{object-position:center 55%!important}}
+
+.brand-badge,.footer-logo{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;line-height:1;flex:0 0 auto;color:#F2F2F2;font-family:Manrope,sans-serif;font-size:14px;font-weight:800;letter-spacing:0}
+.brand-symbol{display:flex;flex-direction:column;align-items:center;gap:2px;width:62px;flex:none}
+.brand-symbol img{display:block;width:100%;height:auto}
+.brand-road{width:100%;height:2px;background:repeating-linear-gradient(90deg,#c9c9ce 0 6px,transparent 6px 9px);opacity:.85}
+/* Header: contact row and separate compact navigation row. */
+.site-address,.site-header,#top{background:#1C1C1F!important;border:0!important;box-shadow:none!important}
+.site-address{position:relative;z-index:3;font-family:Manrope,Arial,sans-serif}
+#top{isolation:isolate;z-index:2}
+.site-header{position:sticky;top:0;z-index:50;margin:0!important;font-family:Manrope,Arial,sans-serif}
+.site-header::before,.site-header::after,.site-address::before,.site-address::after{content:none!important}
+.contact-inner,.header-inner{--header-logo-width:62px;--header-cta-width:126px;--header-column-gap:clamp(12px,2vw,26px);max-width:1280px;margin:0 auto;padding-inline:clamp(16px,3vw,40px)}
+.contact-inner{display:grid;grid-template-columns:var(--header-logo-width) minmax(0,1fr) auto var(--header-cta-width);align-items:center;gap:var(--header-column-gap);padding-top:12px;padding-bottom:10px}
+.contact-inner .brand-badge{gap:0;justify-self:start}
+.contact-inner .brand-symbol{width:62px}
+.contact-address,.contact-phone{font-family:Manrope,Arial,sans-serif;font-size:16px;line-height:1.45;font-weight:700;color:#F2F2F2}
+.contact-address{min-width:0}
+.contact-phone{white-space:nowrap}
+.contact-signup{background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;text-transform:uppercase;padding:12px 19px;border-radius:10px;white-space:nowrap;box-shadow:0 0 24px rgba(245,197,24,.35);text-align:center}
+.contact-signup:hover{background:#FFD84A;color:#0A0A0B}
+.header-inner{display:grid;grid-template-columns:var(--header-logo-width) minmax(0,1fr) var(--header-cta-width);column-gap:var(--header-column-gap);align-items:center;padding-top:10px;padding-bottom:18px}
+.header-nav{grid-column:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px clamp(12px,1.4vw,20px);font-family:Manrope,Arial,sans-serif;font-size:18px;font-weight:700;line-height:1.4;min-width:0}
+.header-nav a{white-space:nowrap;flex:none;color:#C9C9CE;letter-spacing:0;font:inherit}
+.header-nav a:hover,.contact-phone:hover{color:#F5C518!important}
+.hero-atmosphere{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,rgba(245,197,24,.13),transparent 66%);-webkit-mask-image:linear-gradient(to bottom,transparent 0px,transparent 110px,#000 40%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0px,transparent 110px,#000 40%,#000 76%,transparent 100%)}
+@media(max-width:900px){.header-nav{justify-content:center}.contact-address,.contact-phone{align-self:baseline}}
+@media(max-width:750px){.contact-inner,.header-inner{--header-column-gap:12px;--header-cta-width:108px}.contact-inner{gap:12px;padding-top:10px;padding-bottom:8px}.contact-address,.contact-phone{font-size:14px;align-self:baseline}.contact-signup{font-size:12px;padding:10px 12px}.header-nav{font-size:16px;gap:9px 20px}.header-inner{padding-top:8px;padding-bottom:14px}}
+@media(max-width:560px){.contact-inner{grid-template-columns:minmax(0,1fr) auto;gap:9px 14px}.contact-inner .brand-badge{grid-column:1;grid-row:1}.contact-inner .brand-symbol{width:53px}.contact-signup{grid-column:2;grid-row:1;justify-self:end}.contact-address,.contact-phone{grid-row:2;font-size:13px}.contact-address{grid-column:1}.contact-phone{grid-column:2;justify-self:end}.header-nav{font-size:15px;gap:8px 17px}.header-inner{display:flex;justify-content:center;padding-top:8px;padding-bottom:14px}}
+
+/* Hero copy: full-width headline, a shared horizontal line for copy and actions. */
+.hero-copy{width:100%;margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.8vw,48px);row-gap:clamp(24px,2.7vw,34px);align-items:center}
+.hero-title{grid-column:1/-1;margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(19px,2.3vw,32px);line-height:1.2;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.hero-description{margin:0;font-size:clamp(15px,1.3vw,17px);line-height:1.55;color:#C9C9CE;min-width:0}
+.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;min-width:0}
+.hero-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:17px 12px;border-radius:12px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}
+.hero-action-primary{background:#F5C518;color:#0A0A0B;box-shadow:0 12px 40px rgba(245,197,24,.35)}
+.hero-action-secondary{border:1px solid rgba(255,255,255,.2);color:#F2F2F2;background:rgba(255,255,255,.03)}
+.hero-features{width:100%;margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.hero-feature{padding:1px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));min-width:0}
+.hero-feature:first-child{background:linear-gradient(180deg,rgba(245,197,24,.60),rgba(255,255,255,.06))}
+.hero-feature-inner{height:100%;display:flex;align-items:center;gap:12px;padding:18px 16px;border-radius:13px;background:#26262A;min-width:0}
+.hero-feature-icon{display:block;width:27px;height:27px;flex:none;color:#F2F2F2}
+.hero-feature:first-child .hero-feature-icon,.hero-feature:first-child .hero-feature-title{color:#F5C518}
+.hero-feature-text{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.hero-feature-title{font-family:Manrope,sans-serif;font-size:17px;font-weight:700;line-height:1.3;color:#F2F2F2}
+.hero-feature-description{font-family:Manrope,sans-serif;font-size:14px;line-height:1.4;color:#C9C9CE}
+@media(max-width:980px){.hero-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.hero-copy{grid-template-columns:1fr;row-gap:24px}}
+@media(max-width:520px){.hero-features{grid-template-columns:1fr}.hero-feature-inner{padding:14px 16px;gap:12px}}
+@media(max-width:420px){.hero-actions{gap:8px}.hero-actions a{font-size:12px;letter-spacing:.025em;padding:13px 8px;min-height:58px}.hero-feature-description{font-size:13px}.hero-feature-title{font-size:16px}}
+/* Advantages: exactly four equal columns on desktop, no unused track. */
+.advantages-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.advantages-grid>div{min-width:0}
+@media(max-width:980px){.advantages-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.advantages-grid{grid-template-columns:1fr}}
+
+ .hero-visual-wrap{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100svh - var(--opening-header,140px));padding:20px 0 34px}
+.hero-opening-inner{width:100%;position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero-copy-section{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,60px) clamp(16px,4vw,40px) clamp(40px,5vw,64px)}
+.hero-copy-section .hero-copy{margin-top:0}
+.hero-visual-wrap .opening-number{font-size:clamp(60px,min(21vw,39svh),320px)!important}
+.hero-visual-wrap .opening-cars{width:min(92%,720px,116svh)!important;margin-top:calc(-1 * clamp(24px,min(7vw,15svh),116px))!important}
+@media(max-width:560px){.hero-visual-wrap{min-height:calc(100svh - var(--opening-header,190px));padding-bottom:72px}}
+.final-contact-section{position:relative;overflow:hidden;background:linear-gradient(180deg,#17181B 0%,#141519 100%)}
+.final-contact-bg{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,13,15,0.1),rgba(12,13,15,0.45) 45%,rgba(12,13,15,0.78) 100%),radial-gradient(40% 60% at 72% 62%,rgba(245,197,24,0.11),rgba(245,197,24,0) 72%)}
+.final-contact-car{position:absolute;right:-3%;bottom:-3%;width:min(58vw,820px);opacity:.32;filter:blur(1.6px) brightness(.6) saturate(.82);transform:scaleX(-1);pointer-events:none}
+.final-contact-car img{display:block;width:100%;height:auto}
+.final-contact-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(44px,5vw,76px) clamp(16px,4vw,40px) clamp(32px,4vw,40px);display:flex;flex-direction:column;gap:clamp(30px,4vw,44px)}
+.final-contact-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:clamp(28px,5vw,72px);align-items:end}
+.final-contact-main{display:flex;flex-direction:column;gap:18px;max-width:620px}
+.final-contact-title{margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(28px,4.1vw,54px);line-height:1.04;letter-spacing:-0.04em;text-transform:uppercase}
+.final-contact-phone{display:inline-block;color:#F2F2F2;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.1}
+.final-contact-address{font-size:clamp(16px,1.55vw,22px);line-height:1.55;color:#CFCFD4;max-width:36ch}
+.final-contact-buttons{display:flex;flex-wrap:wrap;gap:14px;padding-top:6px}
+.final-map-btn,.final-signup-btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 24px;border-radius:14px;font-size:16px;font-weight:800;transition:all .2s ease}
+.final-map-btn{background:#F5C518;color:#0A0A0B;box-shadow:0 12px 28px rgba(245,197,24,0.2)}
+.final-signup-btn{border:1px solid rgba(255,255,255,0.18);color:#F2F2F2;background:rgba(255,255,255,0.03)}
+.final-contact-nav{display:flex;flex-direction:column;gap:18px;align-self:start;justify-self:end;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:24px 24px 22px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);min-width:min(100%,320px)}
+.final-contact-nav-title{font-size:14px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#B7B7BD}
+.final-contact-nav-links{display:flex;flex-direction:column;gap:10px}
+.final-contact-nav-links a{font-size:18px;font-weight:700;color:#F2F2F2}
+.final-contact-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-top:6px}
+.final-footer-brand{display:flex;align-items:center;gap:16px;min-width:0}
+.final-footer-brand .brand-symbol img{width:88px;height:auto}
+.final-footer-brand-text{display:flex;flex-direction:column;gap:8px;min-width:0}
+.final-footer-brand-name{font-family:Manrope,sans-serif;font-size:clamp(18px,1.7vw,28px);font-weight:800;color:#F2F2F2;letter-spacing:.02em;text-transform:uppercase}
+.final-footer-brand-sub{font-size:15px;line-height:1.45;color:#AFAFB6;max-width:25ch}
+.final-footer-legal{display:flex;gap:24px;flex-wrap:wrap;justify-content:flex-end;font-size:14px;color:#8F8F96}
+.final-footer-legal a{color:#A4A4AB}
+@media (max-width: 1100px){
+  .final-contact-top,.final-contact-bottom{grid-template-columns:1fr}
+
+
+
+  .final-contact-nav{justify-self:start}
+  .final-footer-legal{justify-content:flex-start}
+  .final-contact-car{width:min(76vw,760px);right:-12%;opacity:.24}
+}
+@media (max-width: 720px){
+
+
+
+
+
+  .final-contact-buttons{flex-direction:column;align-items:stretch}
+  .final-map-btn,.final-signup-btn{width:100%}
+  .final-contact-nav-links a{font-size:17px}
+  .final-contact-car{width:120vw;right:-34%;bottom:-1%;opacity:.18;filter:blur(2px) brightness(.55)}
+  .final-footer-brand{align-items:flex-start}
+}
+
+
+/* V17: reference footer, separate atmospheric image and compact information row. */
+.final-contact-section{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#1C1C1F 0%,#19191c clamp(170px,20vw,320px));color:#f2f2f2;font-family:Manrope,Arial,sans-serif}
+.footer-scene{position:relative;width:100%;height:clamp(170px,20vw,320px);overflow:hidden;pointer-events:none}
+.footer-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.footer-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1C1C1F 0%,rgba(28,28,31,.97) 6%,rgba(28,28,31,.82) 15%,rgba(27,27,30,.46) 27%,rgba(26,26,29,.12) 40%,rgba(25,25,28,0) 50%,rgba(25,25,28,0) 59%,rgba(25,25,28,.48) 78%,#19191c 100%);pointer-events:none}
+.footer-layout{position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 28px}
+.footer-columns{display:grid;grid-template-columns:1.28fr 1.08fr .76fr 1.05fr;gap:0;align-items:start;padding:4px 0 32px}
+.footer-col{min-width:0;padding:0 clamp(14px,2.1vw,30px);display:flex;flex-direction:column;gap:13px}
+.footer-col:first-child{padding-left:0}.footer-col:last-child{padding-right:0}
+.footer-col + .footer-col{border-left:1px solid rgba(255,255,255,.13)}
+.footer-heading{margin:0;font:700 18px/1.35 Manrope,Arial,sans-serif;color:#f2f2f2}
+.footer-brand-line{display:flex;align-items:center;gap:12px;color:#f2f2f2;font-size:clamp(15px,1.55vw,21px);font-weight:800;white-space:nowrap;letter-spacing:0}
+.footer-brand-line .brand-symbol{width:clamp(62px,7vw,100px)}
+.footer-brand-line .brand-symbol img{width:100%;height:auto}
+.footer-brand-divider{height:36px;width:2px;background:#F5C518;flex:none}
+.footer-brand-caption{margin:5px 0 0;color:#a6a6ad;font-size:16px;line-height:1.5;max-width:24ch}
+.footer-contact-line{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5;color:#e3e3e6;overflow-wrap:anywhere}
+.footer-contact-line svg,.footer-action svg{width:19px;height:19px;flex:none;color:#F5C518;margin-top:2px}
+.footer-links{display:grid;gap:7px}.footer-links a{color:#c9c9ce;font-size:15px;line-height:1.35}
+.footer-links a:hover,.footer-contact-line:hover,.footer-legal a:hover{color:#F5C518}
+.footer-action{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 12px;border:1px solid #F5C518;border-radius:10px;color:#f2f2f2;font-size:13px;font-weight:700;line-height:1.35}
+.footer-action:hover{background:#F5C518;color:#111}.footer-action:hover svg{color:#111}
+.footer-action-map{border-color:rgba(255,255,255,.18);color:#c9c9ce}
+.footer-legal{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:12px;line-height:1.5;color:#a6a6ad}
+.footer-legal a{color:#a6a6ad;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.footer-columns{grid-template-columns:1fr 1fr;gap:26px 0}.footer-col{padding-inline:22px}.footer-col:nth-child(3){border-left:0;padding-left:0}.footer-col:nth-child(2){padding-right:0}}
+@media(max-width:560px){.footer-scene{height:185px}.footer-scene img{object-position:85% center}.footer-columns{grid-template-columns:1fr;gap:24px;padding-bottom:24px}.footer-col,.footer-col:first-child,.footer-col:last-child,.footer-col:nth-child(3){padding:0;border-left:0}.footer-col + .footer-col{padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}.footer-links{grid-template-columns:1fr 1fr;gap:10px}.footer-brand-line{font-size:20px}.footer-legal{justify-content:flex-start;gap:12px 18px}.footer-action{max-width:100%}}
+
+
+/* Quiz: fixed two-column layout, regardless of answer state. */
+#quiz .quiz-question-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,48px);row-gap:16px;align-items:start}
+#quiz .quiz-question-copy{display:flex;flex-direction:column;gap:12px;min-width:0}
+#quiz .quiz-answer-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+#quiz .quiz-feedback{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;margin-top:2px}
+#quiz .quiz-feedback-text{font-size:16px;color:#B4B4BA;line-height:1.5;flex:1 1 260px;min-width:0}
+#quiz .quiz-feedback button{flex:0 0 auto;margin-left:auto;white-space:nowrap}
+@media(max-width:700px){#quiz .quiz-question-grid{grid-template-columns:minmax(0,1fr);row-gap:18px}#quiz .quiz-feedback{align-items:flex-start;gap:12px}#quiz .quiz-feedback-text{flex-basis:100%}#quiz .quiz-feedback button{margin-left:0}}
 </style>
 </helmet>
 
 <div style="min-height:100vh;background:#1C1C1F;color:#F2F2F2;font-family:'Manrope',sans-serif;overflow-x:hidden">
 <div ref="{{ cursorGlowRef }}" aria-hidden="true" style="position:fixed;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(245,197,24,0.11),rgba(245,197,24,0.04) 55%,rgba(245,197,24,0) 100%);will-change:transform,opacity"></div>
 
-<div>
-  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:10px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;font-size:13px;color:#9A9AA0">
-    <span>г. Город, ул. Улица, д. 00, оф. 00</span>
-    
+<div class="site-address">
+  <div class="contact-inner">
+    <a href="#top" class="brand-badge" aria-label="На главную"><span class="brand-symbol"><img src="assets/brand-mark.png" alt="100%"><span class="brand-road" aria-hidden="true"></span></span></a>
+    <span class="contact-address">г. Псков, Рижский проспект, д. 74, пом. 1004</span>
+    <a class="contact-phone" href="tel:+79113988999">+7 911 398-89-99</a>
+    <a class="contact-signup" href="#signup">Записаться</a>
   </div>
 </div>
-
-<header style="position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#1C1C1F 0%,rgba(28,28,31,0.94) 55%,rgba(28,28,31,0) 100%);margin-bottom:-24px">
-  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:14px clamp(16px,4vw,40px) 38px;display:flex;align-items:center;justify-content:space-between;gap:24px">
-    <a href="#top" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1">
-      <span style="display:flex;align-items:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:26px;letter-spacing:-0.02em;color:#FFFFFF">100<svg width="21" height="26" viewBox="0 0 60 74" style="margin-left:2px"><circle cx="15" cy="18" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="8"></circle><circle cx="45" cy="56" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="8"></circle><line x1="50" y1="3" x2="12" y2="71" stroke="#F5C518" stroke-width="9" stroke-linecap="square"></line></svg></span>
-      <span style="font-family:'Unbounded',sans-serif;font-weight:600;font-size:8.5px;letter-spacing:0.34em;color:#FFFFFF">АВТОШКОЛА</span>
-    </a>
-    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
-      <nav style="display:flex;gap:26px;font-size:14px;font-weight:600">
+<header class="site-header">
+  <div class="header-inner">
+    <nav class="header-nav">
         <a href="#services" style="color:#C9C9CE" style-hover="color:#F5C518">Услуги</a>
         <a href="#path" style="color:#C9C9CE" style-hover="color:#F5C518">Обучение</a>
         <a href="#price" style="color:#C9C9CE" style-hover="color:#F5C518">Стоимость</a>
@@ -53,99 +208,89 @@ input[type=range]{accent-color:#F5C518}
         <a href="#docs" style="color:#C9C9CE" style-hover="color:#F5C518">Сведения</a>
         <a href="#contacts" style="color:#C9C9CE" style-hover="color:#F5C518">Контакты</a>
       </nav>
-      <div style="display:flex;align-items:center;gap:20px">
-        <a href="tel:+79000000000" style="color:#F2F2F2;font-weight:700;font-size:15px;white-space:nowrap" style-hover="color:#F5C518">+7 900 000-00-00</a>
-        <a href="#signup" style="background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:13px 20px;border-radius:10px;white-space:nowrap;box-shadow:0 0 24px rgba(245,197,24,0.35)" style-hover="background:#FFD84A;color:#0A0A0B">Записаться</a>
-      </div>
-    </sc-if>
-    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{ toggleMenu }}" aria-label="Меню" style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,197,24,0.5);background:#26262A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0">
-        <span style="width:18px;height:2px;background:#F5C518;border-radius:2px"></span>
-        <span style="width:18px;height:2px;background:#F5C518;border-radius:2px"></span>
-        <span style="width:12px;height:2px;background:#F5C518;border-radius:2px;margin-left:6px"></span>
-      </button>
-    </sc-if>
   </div>
-  <div style="position:absolute;left:0;bottom:-1px;height:2px;width:100%;pointer-events:none">
-    <div ref="{{ progRef }}" style="height:2px;width:0%;background:#F5C518;box-shadow:0 0 12px #F5C518"></div>
-  </div>
-  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="border-top:1px solid rgba(255,255,255,0.06);padding:12px clamp(16px,4vw,40px) 24px;display:flex;flex-direction:column;background:#1C1C1F">
-      <a href="#services" onClick="{{ closeMenu }}" style="color:#F2F2F2;font-family:'Unbounded',sans-serif;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)">Услуги</a>
-      <a href="#path" onClick="{{ closeMenu }}" style="color:#F2F2F2;font-family:'Unbounded',sans-serif;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)">Обучение</a>
-      <a href="#price" onClick="{{ closeMenu }}" style="color:#F2F2F2;font-family:'Unbounded',sans-serif;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)">Стоимость</a>
-      <a href="#quiz" onClick="{{ closeMenu }}" style="color:#F2F2F2;font-family:'Unbounded',sans-serif;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)">Тест ПДД</a>
-      <a href="#reviews" onClick="{{ closeMenu }}" style="color:#F2F2F2;font-family:'Unbounded',sans-serif;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)">Отзывы</a>
-      <a href="#docs" onClick="{{ closeMenu }}" style="color:#F2F2F2;font-family:'Unbounded',sans-serif;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)">Сведения об организации</a>
-      <a href="#contacts" onClick="{{ closeMenu }}" style="color:#F2F2F2;font-family:'Unbounded',sans-serif;font-size:20px;padding:14px 0">Контакты</a>
-      <a href="tel:+79000000000" style="margin-top:12px;color:#F5C518;font-weight:800;font-size:20px">+7 900 000-00-00</a>
-    </div>
-  </sc-if>
 </header>
 
-<section id="top" data-screen-label="01 Hero" onMouseMove="{{ heroMove }}" style="position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 100%,#2D2812 0%,#1C1C1F 60%)">
-  <div ref="{{ glowRef }}" style="position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%);background:radial-gradient(520px circle at 50% 35%,rgba(245,197,24,0.16),rgba(245,197,24,0) 65%)"></div>
+<section id="top" data-screen-label="01 Hero" onMouseMove="{{ heroMove }}" style="position:relative;overflow:hidden;background:#1C1C1F">
+  <div class="hero-atmosphere" aria-hidden="true"></div>
+  <div ref="{{ glowRef }}" style="position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0px,transparent 110px,#000 38%,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0px,transparent 110px,#000 38%,#000 76%,transparent 100%);background:radial-gradient(520px circle at 50% 35%,rgba(245,197,24,0.16),rgba(245,197,24,0) 65%)"></div>
   <div style="position:absolute;left:-60%;right:-60%;bottom:-8%;height:58%;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 0%,#000 25%,transparent 88%);mask-image:linear-gradient(to top,#000 0%,#000 25%,transparent 88%);pointer-events:none">
     <div style="{{ gridStyle }}"></div>
     <div style="position:absolute;left:calc(50% - 31%);top:0;bottom:0;width:6px;background:rgba(255,255,255,0.45)"></div>
     <div style="position:absolute;left:calc(50% + 31%);top:0;bottom:0;width:6px;background:rgba(255,255,255,0.45)"></div>
     <div style="{{ laneStyle }}"></div>
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(28,28,31,0) 0%,rgba(28,28,31,0.5) 50%,#1C1C1F 100%);pointer-events:none;z-index:1"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:92px;background:linear-gradient(180deg,rgba(28,28,31,0) 0%,rgba(28,28,31,0.34) 38%,rgba(28,28,31,0.72) 70%,#1C1C1F 100%);pointer-events:none;z-index:1"></div>
 
-  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) clamp(40px,5vw,64px);display:flex;flex-direction:column;align-items:center">
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:clamp(8px,2vw,16px)">
-      <span style="border:1px solid #F5C518;color:#F5C518;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:8px 12px;border-radius:8px;background:rgba(245,197,24,0.08);white-space:nowrap">Категории B и C</span>
-      <span style="border:1px solid rgba(255,255,255,0.18);color:#C9C9CE;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:8px 12px;border-radius:8px;white-space:nowrap">Очно и онлайн</span>
-    </div>
-    <div ref="{{ bigRef }}" style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(76px,21vw,320px);line-height:0.82;max-width:100%;padding:0 clamp(8px,3vw,24px);box-sizing:border-box;letter-spacing:-0.07em;background:linear-gradient(180deg,#FFFFFF 0%,#CFCFD4 30%,#5A5A60 70%,#1A1A1D 100%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;transition:transform .25s ease-out;filter:drop-shadow(0 20px 60px rgba(0,0,0,0.6))">100<span style="background:linear-gradient(180deg,#FFE9A0 0%,#F5C518 45%,#6B5200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0;padding-right:0.08em">%</span></div>
-    <div ref="{{ carRef }}" style="position:relative;width:min(92%,720px);aspect-ratio:720/270;margin-top:calc(-1 * clamp(30px,7vw,116px));transition:transform .3s ease-out">
-      <div style="position:absolute;left:4%;right:4%;bottom:-6%;height:34%;background:radial-gradient(closest-side,rgba(245,197,24,0.5),rgba(245,197,24,0));filter:blur(12px)"></div>
-      <div style="position:absolute;left:0;bottom:9%;width:50%;aspect-ratio:457/306;z-index:1">
-        <div style="position:absolute;left:8%;right:8%;bottom:-3%;height:16%;border-radius:50%;background:rgba(0,0,0,0.75);filter:blur(10px)"></div>
-        <img src="assets/car-logan.png" alt="Renault Logan автошколы 100%" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:brightness(0.82) contrast(1.05)">
+  <div class="hero-opening-inner">
+    <div class="hero-visual-wrap">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:clamp(8px,2vw,16px)">
+        <span style="border:1px solid #F5C518;color:#F5C518;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:8px 12px;border-radius:8px;background:rgba(245,197,24,0.08);white-space:nowrap">Категория B</span>
+        <span style="border:1px solid rgba(255,255,255,0.18);color:#C9C9CE;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:8px 12px;border-radius:8px;white-space:nowrap">Теория очно и онлайн</span>
       </div>
-      <div style="position:absolute;right:0;bottom:0;width:64%;aspect-ratio:600/310;z-index:2">
-        <div style="position:absolute;left:6%;right:6%;bottom:-2%;height:16%;border-radius:50%;background:rgba(0,0,0,0.85);filter:blur(10px)"></div>
-        <img src="assets/car-sandero.png" alt="Renault Sandero автошколы 100%" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,0.55))">
-      </div>
-      <div style="position:absolute;left:8%;right:8%;bottom:-2px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#F5C518 20%,#FFE58A 50%,#F5C518 80%,transparent);box-shadow:0 0 24px 4px rgba(245,197,24,0.6);z-index:3"></div>
-    </div>
-
-    <div style="width:100%;margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,3vw,24px) 48px;align-items:end">
-      <h1 style="margin:0;max-width:20ch;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(19px,2.3vw,32px);line-height:1.2;letter-spacing:-0.01em;text-transform:uppercase;text-wrap:balance">Уверенность за&nbsp;рулём — <span style="color:#F5C518;text-shadow:0 0 40px rgba(245,197,24,0.45)">на&nbsp;100%</span></h1>
-      <div style="display:flex;flex-direction:column;gap:clamp(16px,2vw,22px)">
-        <p style="margin:0;font-size:clamp(15px,1.3vw,17px);line-height:1.55;color:#C9C9CE">Обучение с нуля до экзамена в ГИБДД за 3 месяца. Гибкий график вождения, автомобиль на экзамен, рассрочка без переплат.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a href="#signup" style="background:#F5C518;color:#0A0A0B;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 28px;flex:1 1 auto;text-align:center;border-radius:12px;box-shadow:0 12px 40px rgba(245,197,24,0.35)" style-hover="background:#FFD84A;color:#0A0A0B;transform:translateY(-2px)">Записаться онлайн</a>
-          <a href="#price" style="border:1px solid rgba(255,255,255,0.2);color:#F2F2F2;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 26px;flex:1 1 auto;text-align:center;border-radius:12px;background:rgba(255,255,255,0.03)" style-hover="border-color:#F5C518;color:#F5C518">Рассчитать цену</a>
+      <div class="opening-number" ref="{{ bigRef }}" style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(76px,21vw,320px);line-height:0.82;max-width:100%;padding:0 clamp(8px,3vw,24px);box-sizing:border-box;letter-spacing:-0.07em;background:linear-gradient(180deg,#FFFFFF 0%,#CFCFD4 30%,#5A5A60 70%,#1A1A1D 100%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;transition:transform .25s ease-out;filter:drop-shadow(0 20px 60px rgba(0,0,0,0.6))">100<span style="background:linear-gradient(180deg,#FFE9A0 0%,#F5C518 45%,#6B5200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0;padding-right:0.08em">%</span></div>
+      <div class="opening-cars" ref="{{ carRef }}" style="position:relative;width:min(92%,720px);aspect-ratio:720/270;margin-top:calc(-1 * clamp(30px,7vw,116px));transition:transform .3s ease-out">
+        <div style="position:absolute;left:4%;right:4%;bottom:-6%;height:34%;background:radial-gradient(closest-side,rgba(245,197,24,0.5),rgba(245,197,24,0));filter:blur(12px)"></div>
+        <div style="position:absolute;left:0;bottom:9%;width:50%;aspect-ratio:457/306;z-index:1">
+          <div style="position:absolute;left:8%;right:8%;bottom:-3%;height:16%;border-radius:50%;background:rgba(0,0,0,0.75);filter:blur(10px)"></div>
+          <img src="assets/car-logan.png" alt="Renault Logan автошколы 100%" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:brightness(0.82) contrast(1.05)">
         </div>
+        <div style="position:absolute;right:0;bottom:0;width:64%;aspect-ratio:600/310;z-index:2">
+          <div style="position:absolute;left:6%;right:6%;bottom:-2%;height:16%;border-radius:50%;background:rgba(0,0,0,0.85);filter:blur(10px)"></div>
+          <img src="assets/car-sandero.png" alt="Renault Sandero автошколы 100%" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,0.55))">
+        </div>
+        <div style="position:absolute;left:8%;right:8%;bottom:-2px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#F5C518 20%,#FFE58A 50%,#F5C518 80%,transparent);box-shadow:0 0 24px 4px rgba(245,197,24,0.6);z-index:3"></div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div style="width:100%;margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px">
-      <div style="background:linear-gradient(180deg,rgba(245,197,24,0.6),rgba(255,255,255,0.06));padding:1px;border-radius:14px">
-        <div style="background:#26262A;padding:22px;display:flex;align-items:center;gap:16px;border-radius:14px">
-          <span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:34px;color:#F5C518;line-height:1">3</span>
-          <span style="font-size:14px;line-height:1.35;color:#C9C9CE">месяца<br>полный курс</span>
+<section id="hero-copy" data-screen-label="01A Hero copy" style="scroll-margin-top:80px;position:relative;background:#1C1C1F">
+  <div class="hero-copy-section">
+<div class="hero-copy">
+      <h1 class="hero-title">Уверенность за&nbsp;рулём — <span style="color:#F5C518;text-shadow:0 0 40px rgba(245,197,24,0.45)">на&nbsp;100%</span></h1>
+      <p class="hero-description">Поможем сделать первый шаг к самостоятельному вождению — от знакомства с автомобилем до подготовки к экзамену в ГИБДД.</p>
+      <div class="hero-actions">
+        <a href="#signup" class="hero-action-primary" style-hover="background:#FFD84A;color:#0A0A0B;transform:translateY(-2px)">Записаться онлайн</a>
+        <a href="#price" class="hero-action-secondary" style-hover="border-color:#F5C518;color:#F5C518">Рассчитать цену</a>
+      </div>
+    </div>
+
+    <div class="hero-features">
+      <div class="hero-feature">
+        <div class="hero-feature-inner">
+          <svg class="hero-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h15M21 11h-5a2 2 0 0 0 0 4h5"/><path d="M16 13h.01"/></svg>
+          <div class="hero-feature-text">
+            <span class="hero-feature-title">от 40 000 ₽</span>
+          <span class="hero-feature-description">Стоимость обучения</span>
+          </div>
         </div>
       </div>
-      <div style="background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04));padding:1px;border-radius:14px">
-        <div style="background:#26262A;padding:22px;display:flex;align-items:center;gap:16px;border-radius:14px">
-          <span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:34px;color:#F2F2F2;line-height:1">16+</span>
-          <span style="font-size:14px;line-height:1.35;color:#C9C9CE">принимаем<br>с 16 лет</span>
+      <div class="hero-feature">
+        <div class="hero-feature-inner">
+          <svg class="hero-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17-2-2v-3l2-2 2-5h10l2 5 2 2v3l-2 2M5 17h14M5 17v2M19 17v2M5 10h14M7 14h.01M17 14h.01"/></svg>
+          <div class="hero-feature-text">
+            <span class="hero-feature-title">МКПП / АКПП</span>
+          <span class="hero-feature-description">Выбор коробки передач</span>
+          </div>
         </div>
       </div>
-      <div style="background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04));padding:1px;border-radius:14px">
-        <div style="background:#26262A;padding:22px;display:flex;align-items:center;gap:16px;border-radius:14px">
-          <span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:34px;color:#F2F2F2;line-height:1">0%</span>
-          <span style="font-size:14px;line-height:1.35;color:#C9C9CE">рассрочка<br>без переплат</span>
+      <div class="hero-feature">
+        <div class="hero-feature-inner">
+          <svg class="hero-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>
+          <div class="hero-feature-text">
+            <span class="hero-feature-title">Очно / онлайн</span>
+          <span class="hero-feature-description">Формат теории</span>
+          </div>
         </div>
       </div>
-      <div style="background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04));padding:1px;border-radius:14px">
-        <div style="background:#26262A;padding:22px;display:flex;align-items:center;gap:16px;border-radius:14px">
-          <span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px;color:#F2F2F2;line-height:1.1">МКПП<br>АКПП</span>
-          <span style="font-size:14px;line-height:1.35;color:#C9C9CE">современный<br>автопарк</span>
+      <div class="hero-feature">
+        <div class="hero-feature-inner">
+          <svg class="hero-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h6a4 4 0 0 0 0-8h-6a4 4 0 0 1 0-8h4"/></svg>
+          <div class="hero-feature-text">
+            <span class="hero-feature-title">Площадка и город</span>
+          <span class="hero-feature-description">Практическое вождение</span>
+          </div>
         </div>
       </div>
     </div>
@@ -155,7 +300,7 @@ input[type=range]{accent-color:#F5C518}
 <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)"><div style="height:16px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(255,255,255,0.14) 0 1px,transparent 1px 16px);background-size:100% 100%,100% 50%;background-position:0 0,0 100%;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)"></div></div>
 
 <section id="services" data-screen-label="02 Services" style="scroll-margin-top:80px">
-  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)">
+  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,4vw,40px) clamp(44px,6vw,86px);display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)">
     <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px clamp(20px,3vw,40px);align-items:end">
       <div style="display:flex;align-items:center;gap:16px">
         <span style="width:5px;height:clamp(30px,4vw,48px);background:#F5C518;box-shadow:0 0 18px #F5C518"></span>
@@ -207,7 +352,7 @@ input[type=range]{accent-color:#F5C518}
 <div aria-hidden="true" style="position:relative;height:0;z-index:0;pointer-events:none"><div style="position:absolute;left:6%;top:-180px;width:520px;max-width:60vw;height:360px;background:radial-gradient(closest-side,rgba(245,197,24,0.055),rgba(245,197,24,0) 100%)"></div></div>
 
 <section id="path" data-screen-label="03 Path" style="scroll-margin-top:80px;background:linear-gradient(180deg,#1C1C1F 0%,#232327 160px,#232327 calc(100% - 160px),#1C1C1F 100%)">
-  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
+  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(20px,2.4vw,30px) clamp(16px,4vw,40px) clamp(40px,5vw,72px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
     <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 48px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:20px">
         <div style="display:flex;align-items:center;gap:16px">
@@ -252,10 +397,10 @@ input[type=range]{accent-color:#F5C518}
         </div>
       </div>
       <div style="position:relative;border-radius:20px;overflow:hidden;min-height:260px;background:#26262A;border:1px solid rgba(255,255,255,0.08)">
-        <sc-if value="{{ stepIs1 }}" hint-placeholder-val="{{ true }}"><image-slot id="path-photo" shape="rect" placeholder="Фото этапа «Теория»: учебный класс"></image-slot></sc-if>
-        <sc-if value="{{ stepIs2 }}" hint-placeholder-val="{{ false }}"><image-slot id="path-photo-2" shape="rect" placeholder="Фото этапа «Площадка»: автодром"></image-slot></sc-if>
-        <sc-if value="{{ stepIs3 }}" hint-placeholder-val="{{ false }}"><image-slot id="path-photo-3" shape="rect" placeholder="Фото этапа «Город»: вождение с инструктором"></image-slot></sc-if>
-        <sc-if value="{{ stepIs4 }}" hint-placeholder-val="{{ false }}"><image-slot id="path-photo-4" shape="rect" placeholder="Фото этапа «Экзамен»: выпускник с правами"></image-slot></sc-if>
+        <sc-if value="{{ stepIs1 }}" hint-placeholder-val="{{ true }}"><img src="assets/classroom.webp" alt="Учебный класс автошколы" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+        <sc-if value="{{ stepIs2 }}" hint-placeholder-val="{{ false }}"><img src="assets/training-ground.webp" alt="Учебная площадка — иллюстрация из исходного макета" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+        <sc-if value="{{ stepIs3 }}" hint-placeholder-val="{{ false }}"><img src="assets/city-driving.webp" alt="Городские дороги — иллюстрация из исходного макета" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+        <sc-if value="{{ stepIs4 }}" hint-placeholder-val="{{ false }}"><img src="assets/group.webp" alt="Выпускники автошколы" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%"></sc-if>
       </div>
     </div>
   </div>
@@ -271,18 +416,14 @@ input[type=range]{accent-color:#F5C518}
         <span style="width:5px;height:clamp(30px,4vw,48px);background:#F5C518;box-shadow:0 0 18px #F5C518"></span>
         <h2 style="margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.1;letter-spacing:-0.02em;text-transform:uppercase">Калькулятор <span style="font-weight:400;color:#9A9AA0">стоимости</span></h2>
       </div>
-      <p style="margin:0;max-width:360px;color:#9A9AA0;font-size:15px;line-height:1.55">Учебная литература и бензин входят в стоимость. Можно оплатить материнским капиталом.</p>
+      <p style="margin:0;max-width:360px;color:#9A9AA0;font-size:15px;line-height:1.55">Выберите коробку передач, дополнительные занятия и способ оплаты обучения.</p>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,2.4vw,32px);align-items:stretch;padding:0 clamp(0px,4vw,64px)">
       <div style="background:#26262A;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:clamp(28px,4.2vw,56px);display:flex;flex-direction:column;gap:36px">
         <div style="display:flex;flex-direction:column;gap:12px">
           <span style="font-size:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#B4B4BA">Категория</span>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:#1C1C1F;border-radius:12px;border:1px solid rgba(255,255,255,0.06)">
-            <button onClick="{{ setCatB }}" style="{{ segCatB }}">B</button>
-            <button onClick="{{ setCatC }}" style="{{ segCatC }}">C</button>
-            <button onClick="{{ setCatBC }}" style="{{ segCatBC }}">B → C</button>
-          </div>
+          <div style="padding:6px;background:#1C1C1F;border-radius:12px;border:1px solid rgba(255,255,255,0.06)"><div style="{{ segCatB }}">B · Легковые автомобили</div></div>
         </div>
         <sc-if value="{{ catIsB }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;gap:12px">
@@ -297,22 +438,18 @@ input[type=range]{accent-color:#F5C518}
           <div style="display:flex;flex-direction:column;gap:12px">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
               <span style="font-size:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#B4B4BA">Доп. занятия по вождению</span>
-              <span style="font-family:'Unbounded',sans-serif;font-size:24px;font-weight:600;color:#F5C518">{{ extra }} ч</span>
+              <span style="font-family:'Unbounded',sans-serif;font-size:24px;font-weight:600;color:#F5C518">{{ extra }} зан.</span>
             </div>
             <input type="range" min="0" max="20" step="1" value="{{ extra }}" onChange="{{ setExtra }}" style="width:100%;height:28px;cursor:pointer">
             <div style="display:flex;justify-content:space-between;font-size:14px;color:#8A8A92"><span>0</span><span>10</span><span>20</span></div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px">
             <span style="font-size:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#B4B4BA">Оплата</span>
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:#1C1C1F;border-radius:12px;border:1px solid rgba(255,255,255,0.06)">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;background:#1C1C1F;border-radius:12px;border:1px solid rgba(255,255,255,0.06)">
               <button onClick="{{ setPay1 }}" style="{{ segPay1 }}">Сразу</button>
-              <button onClick="{{ setPay3 }}" style="{{ segPay3 }}">3 мес.</button>
-              <button onClick="{{ setPay6 }}" style="{{ segPay6 }}">6 мес.</button>
+              <button onClick="{{ setPay2 }}" style="{{ segPay2 }}">В 2 этапа</button>
             </div>
           </div>
-        </sc-if>
-        <sc-if value="{{ catIsBC }}" hint-placeholder-val="{{ false }}">
-          <p style="margin:0;color:#C9C9CE;font-size:16px;line-height:1.6">Стоимость обучения на категорию C и переподготовки с B на C зависит от группы и графика. Оставьте заявку — рассчитаем индивидуально.</p>
         </sc-if>
       </div>
 
@@ -323,18 +460,15 @@ input[type=range]{accent-color:#F5C518}
             <sc-if value="{{ catHasCalc }}" hint-placeholder-val="{{ true }}">
               <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);letter-spacing:-0.04em;line-height:1;margin-top:6px">{{ totalStr }} <span style="font-size:0.45em;color:#9A9AA0">₽</span></div>
               <sc-if value="{{ isInstall }}" hint-placeholder-val="{{ false }}">
-                <span style="font-size:17px;line-height:1.5;color:#C9C9CE"><span style="color:#F2F2F2;font-weight:800">{{ monthlyStr }} ₽</span> в месяц · {{ pay }} платежа без процентов</span>
+                <span style="font-size:17px;line-height:1.5;color:#C9C9CE">Оплата в 2 этапа · ориентировочно по <span style="color:#F2F2F2;font-weight:800">{{ installmentStr }} ₽</span> при равных платежах. График уточняется при записи.</span>
               </sc-if>
-            </sc-if>
-            <sc-if value="{{ catIsBC }}" hint-placeholder-val="{{ false }}">
-              <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-0.02em;line-height:1.1">Цена по запросу</div>
             </sc-if>
           </div>
           <div style="display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.4;color:#C9C9CE;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1)">
             <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Теория очно или онлайн</span>
             <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Вождение на площадке и в городе</span>
-            <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Учебная литература и бензин</span>
-            <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Автомобиль на экзамен в ГИБДД</span>
+            <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Дополнительное вождение — 2 000 ₽</span>
+            <span style="display:flex;gap:10px;align-items:center"><span style="color:#F5C518;font-weight:800">✓</span>Автомобиль на пересдачу — 3 000 ₽</span>
           </div>
           <a href="#signup" style="text-align:center;background:#F5C518;color:#0A0A0B;font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;padding:22px;border-radius:12px" style-hover="background:#FFD84A;color:#0A0A0B">Записаться с этим расчётом</a>
         </div>
@@ -351,7 +485,7 @@ input[type=range]{accent-color:#F5C518}
       <span style="width:5px;height:clamp(30px,4vw,48px);background:#F5C518;box-shadow:0 0 18px #F5C518"></span>
       <h2 style="margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.1;letter-spacing:-0.02em;text-transform:uppercase">Почему <span style="font-weight:400;color:#9A9AA0">«100%»</span></h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px">
+    <div class="advantages-grid">
       <div style="grid-column:1 / -1;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,#F5C518 0%,#DDA800 100%);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:center;color:#0A0A0B">
         <svg viewBox="0 0 600 300" aria-hidden="true" style="position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:clamp(300px,42.86vw,600px);height:auto;overflow:visible;pointer-events:none"><defs><filter id="outline100" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"></feMorphology><feComposite in="d" in2="SourceAlpha" operator="out" result="o"></feComposite><feFlood flood-color="#0A0A0B" flood-opacity="0.18"></feFlood><feComposite in2="o" operator="in"></feComposite></filter></defs><text x="600" y="250" text-anchor="end" filter="url(#outline100)" style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:280px">100</text></svg>
         <h3 style="position:relative;margin:0;font-family:'Unbounded',sans-serif;font-size:clamp(22px,3vw,36px);font-weight:700;line-height:1.1;text-transform:uppercase">Учим водить,<br>а не только сдавать</h3>
@@ -371,7 +505,7 @@ input[type=range]{accent-color:#F5C518}
       </div>
       <div style="background:#26262A;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:40px;transition:transform .25s,border-color .25s" style-hover="transform:translateY(-4px);border-color:rgba(245,197,24,0.6)">
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#F5C518" stroke-width="2"><rect x="6" y="10" width="28" height="22" rx="2"></rect><path d="M6 17h28M12 25h6"></path></svg>
-        <span style="font-size:18px;font-weight:800;line-height:1.35">Рассрочка 0% и оплата материнским капиталом</span>
+        <span style="font-size:18px;font-weight:800;line-height:1.35">Возможность оплаты в два этапа</span>
       </div>
     </div>
   </div>
@@ -395,23 +529,23 @@ input[type=range]{accent-color:#F5C518}
     </div>
     <div style="background:#26262A;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px;min-height:0">
       <sc-if value="{{ quizRunning }}" hint-placeholder-val="{{ true }}">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px clamp(28px,5vw,72px);align-items:center">
-        <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="quiz-question-grid">
+        <div class="quiz-question-copy">
         <span style="font-size:15px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#F5C518">Вопрос {{ qNum }} из 3</span>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,27px);font-weight:800;line-height:1.35">{{ qText }}</h3>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="quiz-answer-list">
           <sc-for list="{{ qOpts }}" as="o" hint-placeholder-count="3">
             <button onClick="{{ o.pick }}" style="{{ o.style }}"><span style="{{ o.badge }}">{{ o.letter }}</span><span>{{ o.text }}</span></button>
           </sc-for>
         </div>
+        </div>
         <sc-if value="{{ qAnswered }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px;grid-column:1 / -1">
-            <span style="font-size:17px;color:#B4B4BA;line-height:1.5;flex:1;min-width:200px">{{ qHint }}</span>
+          <div class="quiz-feedback" aria-live="polite">
+            <span class="quiz-feedback-text">{{ qHint }}</span>
             <button onClick="{{ qNext }}" style="border:none;background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:14px 20px;border-radius:10px;cursor:pointer" style-hover="background:#FFD84A">Дальше →</button>
           </div>
         </sc-if>
-        </div>
       </sc-if>
       <sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}">
         <span style="font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#F5C518">Результат</span>
@@ -440,6 +574,7 @@ input[type=range]{accent-color:#F5C518}
         <button onClick="{{ revNext }}" aria-label="Вперёд" style="width:52px;height:52px;border-radius:50%;border:none;background:#F5C518;color:#0A0A0B;cursor:pointer;font-size:20px" style-hover="background:#FFD84A">→</button>
       </div>
     </div>
+    <p style="margin:0 auto;width:100%;max-width:1280px;padding:0 clamp(16px,4vw,40px);font-size:13px;color:#9A9AA0">Демонстрационные отзывы — заменим на реальные после получения материалов.</p>
     <div style="overflow:hidden;padding:80px 0;margin:-60px 0">
       <div style="{{ revTrack }}">
         <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="5">
@@ -474,14 +609,16 @@ input[type=range]{accent-color:#F5C518}
         <span style="width:5px;height:clamp(30px,4vw,48px);background:#F5C518;box-shadow:0 0 18px #F5C518"></span>
         <h2 style="margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.1;letter-spacing:-0.02em;text-transform:uppercase">Галерея</h2>
       </div>
-      <p style="margin:0;max-width:420px;color:#9A9AA0;font-size:15px;line-height:1.55">Автопарк, учебные классы, площадка и наши выпускники.</p>
+      <p style="margin:0;max-width:420px;color:#9A9AA0;font-size:15px;line-height:1.55">Наш учебный класс, инструкторы и выпускники автошколы.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));grid-auto-rows:240px;gap:12px">
-      <div style="position:relative;border-radius:18px;overflow:hidden;background:#26262A;grid-row:span 2;border:1px solid rgba(255,255,255,0.06)"><image-slot id="gal-1" shape="rect" placeholder="Фото: выпускники с правами"></image-slot><span style="position:absolute;left:16px;bottom:16px;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;pointer-events:none">Выпускники</span></div>
-      <div style="position:relative;border-radius:18px;overflow:hidden;background:#26262A;border:1px solid rgba(255,255,255,0.06)"><image-slot id="gal-2" shape="rect" placeholder="Фото: автопарк"></image-slot><span style="position:absolute;left:16px;bottom:16px;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;pointer-events:none">Автопарк</span></div>
-      <div style="position:relative;border-radius:18px;overflow:hidden;background:#26262A;border:1px solid rgba(255,255,255,0.06)"><image-slot id="gal-3" shape="rect" placeholder="Фото: учебный класс"></image-slot><span style="position:absolute;left:16px;bottom:16px;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;pointer-events:none">Класс</span></div>
-      <div style="position:relative;border-radius:18px;overflow:hidden;background:#26262A;border:1px solid rgba(255,255,255,0.06)"><image-slot id="gal-4" shape="rect" placeholder="Фото: площадка"></image-slot><span style="position:absolute;left:16px;bottom:16px;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;pointer-events:none">Площадка</span></div>
-      <div style="position:relative;border-radius:18px;overflow:hidden;background:#26262A;border:1px solid rgba(255,255,255,0.06)"><image-slot id="gal-5" shape="rect" placeholder="Фото: инструктор"></image-slot><span style="position:absolute;left:16px;bottom:16px;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;pointer-events:none">Инструкторы</span></div>
+    <div class="gallery-grid">
+      <div class="gallery-photo gallery-wide"><img src="assets/classroom.webp" alt="Учебный класс" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center center" loading="lazy"><span class="gallery-caption">Учебный класс</span></div>
+      <div class="gallery-photo gallery-wide"><img src="assets/group.webp" alt="Наши выпускники" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%" loading="lazy"><span class="gallery-caption">Наши выпускники</span></div>
+      <div class="gallery-photo gallery-portrait"><img src="assets/graduate-1.webp" alt="Выпускница с инструктором" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%" loading="lazy"></div>
+      <div class="gallery-photo gallery-portrait"><img src="assets/graduate-2.webp" alt="Выпускник с инструктором" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%" loading="lazy"></div>
+      <div class="gallery-photo gallery-portrait"><img src="assets/graduate-3.webp" alt="Выпускница с инструктором" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%" loading="lazy"></div>
+      <div class="gallery-photo gallery-portrait"><img src="assets/graduate-4.webp" alt="Выпускница с инструктором" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 33%" loading="lazy"></div>
+      <div class="gallery-photo gallery-portrait"><img src="assets/graduate-5.webp" alt="Выпускница с инструктором" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -494,8 +631,7 @@ input[type=range]{accent-color:#F5C518}
         <h2 style="margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.1;letter-spacing:-0.02em;text-transform:uppercase">Запишитесь <span style="color:#F5C518">в&nbsp;группу</span></h2>
         <p style="margin:0;font-size:17px;line-height:1.6;color:#C9C9CE">Оставьте номер — перезвоним, ответим на вопросы и подберём удобную группу.</p>
         <div style="display:flex;flex-direction:column;gap:8px;color:#9A9AA0;font-size:15px">
-          <span><span style="color:#F2F2F2;font-weight:700">Пн, Вт, Ср</span> — 11:00–13:00 и 18:00–20:00</span>
-          <span><span style="color:#F2F2F2;font-weight:700">Сб, Вс</span> — группа выходного дня 11:00–14:00</span>
+          <span><span style="color:#F2F2F2;font-weight:700">Расписание групп</span> — уточняйте по телефону</span>
         </div>
       </div>
       <div style="position:relative">
@@ -505,15 +641,15 @@ input[type=range]{accent-color:#F5C518}
             <input placeholder="+7 (___) ___-__-__" type="tel" required="" style="height:58px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(28,28,31,0.8);color:#F2F2F2;padding:0 18px;font-size:16px;outline:none" style-focus="border-color:#F5C518">
             <div style="padding:14px 18px;border-radius:12px;border:1px dashed rgba(245,197,24,0.45);background:rgba(245,197,24,0.06);font-size:14px;color:#C9C9CE">Ваш расчёт: <span style="color:#F2F2F2;font-weight:800">{{ summary }}</span></div>
             <button type="submit" style="height:62px;border-radius:12px;border:none;background:#F5C518;color:#0A0A0B;font-weight:800;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;margin-top:4px;box-shadow:0 12px 40px rgba(245,197,24,0.35)" style-hover="background:#FFD84A">Получить консультацию</button>
-            <span style="font-size:12px;line-height:1.5;color:#9A9AA0">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой конфиденциальности</a>.</span>
+            <span style="font-size:12px;line-height:1.5;color:#9A9AA0">Демонстрационная форма. Данные не отправляются.</span>
           </form>
         </sc-if>
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:16px;background:rgba(28,28,31,0.8);border:1px solid rgba(255,255,255,0.08)">
             <span style="width:56px;height:56px;border-radius:50%;background:#F5C518;color:#0A0A0B;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800">✓</span>
-            <span style="font-family:'Unbounded',sans-serif;font-size:24px;font-weight:600">Заявка принята</span>
-            <span style="color:#C9C9CE;font-size:16px;line-height:1.55">Перезвоним в ближайшее время в рабочие часы.</span>
-            <button onClick="{{ reset }}" style="align-self:flex-start;background:none;border:none;color:#F5C518;font-weight:700;font-size:15px;cursor:pointer;padding:0">Отправить ещё одну</button>
+            <span style="font-family:'Unbounded',sans-serif;font-size:24px;font-weight:600">Демонстрация формы</span>
+            <span style="color:#C9C9CE;font-size:16px;line-height:1.55">Данные не отправлены. Для записи позвоните по номеру +7 911 398-89-99.</span>
+            <button onClick="{{ reset }}" style="align-self:flex-start;background:none;border:none;color:#F5C518;font-weight:700;font-size:15px;cursor:pointer;padding:0">Вернуться к форме</button>
           </div>
         </sc-if>
       </div>
@@ -530,10 +666,10 @@ input[type=range]{accent-color:#F5C518}
         <span style="width:5px;height:clamp(30px,4vw,48px);background:#F5C518;box-shadow:0 0 18px #F5C518"></span>
         <h2 style="margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.1;letter-spacing:-0.02em;text-transform:uppercase">Сведения <span style="font-weight:400;color:#9A9AA0">об организации</span></h2>
       </div>
-      <p style="margin:0;color:#9A9AA0;font-size:16px;line-height:1.6">Лицензия, образовательные программы, учебные планы и локальные акты автошколы в формате PDF.</p>
+      <p style="margin:0;color:#9A9AA0;font-size:16px;line-height:1.6">Лицензия, образовательные программы, учебные планы и локальные акты автошколы. Документы будут добавлены после предоставления.</p>
       <div style="display:flex;flex-direction:column;gap:4px;font-size:15px;color:#C9C9CE;padding-top:8px">
-        <span>ИП Фамилия И.О.</span>
-        <span style="color:#9A9AA0">ОГРНИП 000000000000000 · ИНН 000000000000</span>
+        <span>ИП Васильев Антон Андреевич</span>
+        <span style="color:#9A9AA0">ОГРНИП 326600000026790 · ИНН 601202799553</span>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,0.1)">
@@ -553,47 +689,35 @@ input[type=range]{accent-color:#F5C518}
   </div>
 </section>
 
-<div aria-hidden="true" style="position:relative;height:0;z-index:0;pointer-events:none"><div style="position:absolute;right:6%;top:-140px;width:500px;max-width:60vw;height:280px;background:radial-gradient(closest-side,rgba(255,176,64,0.045),rgba(255,176,64,0) 100%)"></div></div>
+<div aria-hidden="true" style="position:relative;height:0;z-index:0;pointer-events:none"><div style="position:absolute;right:6%;top:-140px;width:500px;max-width:60vw;height:280px;mask-image:linear-gradient(to bottom,#000 0%,transparent 50%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 50%);background:radial-gradient(closest-side,rgba(255,176,64,0.045),rgba(255,176,64,0) 100%)"></div></div>
 
-<section id="contacts" data-screen-label="11 Contacts" style="scroll-margin-top:80px">
-  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)">
-    <div data-reveal="" style="display:flex;align-items:center;gap:16px">
-      <span style="width:5px;height:clamp(30px,4vw,48px);background:#F5C518;box-shadow:0 0 18px #F5C518"></span>
-      <h2 style="margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.1;letter-spacing:-0.02em;text-transform:uppercase">Контакты</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-content:start">
-        <div style="background:#26262A;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px"><span style="font-size:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#B4B4BA">Телефоны</span><a href="tel:+79000000000" style="color:#F2F2F2;font-size:20px;font-weight:800" style-hover="color:#F5C518">+7 900 000-00-00</a><a href="tel:+79000000001" style="color:#F2F2F2;font-size:20px;font-weight:800" style-hover="color:#F5C518">+7 900 000-00-01</a></div>
-        <div style="background:#26262A;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px"><span style="font-size:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#B4B4BA">Почта и соцсети</span><a href="mailto:info@avto100.ru" style="color:#F2F2F2;font-size:18px;font-weight:700" style-hover="color:#F5C518">info@avto100.ru</a><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="#" style="padding:8px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:8px;color:#F2F2F2;font-size:14px;font-weight:700" style-hover="border-color:#F5C518;color:#F5C518">ВКонтакте</a><a href="#" style="padding:8px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:8px;color:#F2F2F2;font-size:14px;font-weight:700" style-hover="border-color:#F5C518;color:#F5C518">Telegram</a></div></div>
-        <div style="background:#26262A;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;grid-column:1 / -1"><span style="font-size:14px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#B4B4BA">Адреса</span><span style="font-size:16px;line-height:1.5;font-weight:600">г. Город, ул. Улица, д. 00, оф. 00</span><span style="font-size:16px;line-height:1.5;font-weight:600">г. Город, пр. Проспект, д. 00, оф. 000</span></div>
+<section id="contacts" data-screen-label="11 Contacts" class="final-contact-section" style="scroll-margin-top:80px">
+  <div class="footer-scene" aria-hidden="true"><img src="assets/footer-road.webp" alt=""></div>
+  <footer class="footer-layout">
+    <div class="footer-columns">
+      <div class="footer-col">
+        <a class="footer-brand-line" href="#top" aria-label="Автошкола 100% — на главную"><span class="brand-symbol"><img src="assets/brand-mark.png" alt=""><span class="brand-road" aria-hidden="true"></span></span><span class="footer-brand-divider" aria-hidden="true"></span><span>АВТОШКОЛА</span></a>
+        <p class="footer-brand-caption">Подготовка водителей категории B</p>
       </div>
-      <div style="position:relative;min-height:340px;border-radius:18px;overflow:hidden;background:#26262A;border:1px solid rgba(255,255,255,0.08)">
-        <image-slot id="map" shape="rect" placeholder="Карта (виджет Яндекс.Карт)"></image-slot>
+      <div class="footer-col">
+        <h2 class="footer-heading">Контакты</h2>
+        <a class="footer-contact-line" href="tel:+79113988999"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 2 2.3z"/></svg><span>+7 911 398-89-99</span></a>
+        <div class="footer-contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>г. Псков, Рижский проспект, д. 74, пом. 1004</span></div>
+      </div>
+      <nav class="footer-col" aria-label="Разделы сайта"><h3 class="footer-heading">Разделы</h3><div class="footer-links"><a href="#services">Услуги</a><a href="#path">Обучение</a><a href="#price">Стоимость</a><a href="#quiz">Тест ПДД</a><a href="#reviews">Отзывы</a><a href="#docs">Сведения</a></div></nav>
+      <div class="footer-col"><h3 class="footer-heading">Запись на обучение</h3>
+        <a class="footer-action" href="#signup"><span>Записаться на обучение</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <a class="footer-action footer-action-map" href="https://yandex.ru/maps/?text=%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%2C%20%D0%A0%D0%B8%D0%B6%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2074" target="_blank" rel="noopener noreferrer"><span>Открыть на Яндекс Картах</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
-  </div>
+    <div class="footer-legal"><span>© 2026 Автошкола «100%»</span><a href="#">Политика конфиденциальности</a><a href="#">Пользовательское соглашение</a></div>
+  </footer>
+  <sc-if value="{{ showStickyBar }}" hint-placeholder-val="{{ false }}"><div style="height:84px"></div></sc-if>
 </section>
-
-<footer style="background:linear-gradient(180deg,#1C1C1F,#18181B 120px)">
-  <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:40px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
-    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1">
-      <span style="display:flex;align-items:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.02em;color:#FFFFFF">100<svg width="18" height="22" viewBox="0 0 60 74" style="margin-left:2px"><circle cx="15" cy="18" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="8"></circle><circle cx="45" cy="56" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="8"></circle><line x1="50" y1="3" x2="12" y2="71" stroke="#F5C518" stroke-width="9" stroke-linecap="square"></line></svg></span>
-      <span style="font-family:'Unbounded',sans-serif;font-weight:600;font-size:7.5px;letter-spacing:0.34em;color:#FFFFFF">АВТОШКОЛА</span>
-    </div>
-    <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:13px">
-      <a href="#" style="color:#9A9AA0" style-hover="color:#F2F2F2">Политика конфиденциальности</a>
-      <a href="#" style="color:#9A9AA0" style-hover="color:#F2F2F2">Пользовательское соглашение</a>
-      <span style="color:#6E6E75">© 2026 Автошкола «100%»</span>
-    </div>
-  </div>
-  <sc-if value="{{ showStickyBar }}" hint-placeholder-val="{{ false }}">
-    <div style="height:84px"></div>
-  </sc-if>
-</footer>
 
 <sc-if value="{{ showStickyBar }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:8px;padding:8px;background:rgba(20,20,22,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:16px">
-    <a href="tel:+79000000000" style="flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);color:#F2F2F2;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase">Позвонить</a>
+    <a href="tel:+79113988999" style="flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);color:#F2F2F2;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase">Позвонить</a>
     <a href="#signup" style="flex:1.4;display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase">Записаться</a>
   </div>
 </sc-if>
@@ -602,11 +726,11 @@ input[type=range]{accent-color:#F5C518}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;heroMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;reviewsAutoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;mobileStickyBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 const HS = [
-  { n: 1, x: 45.2, y: 52.6, title: 'Категории B и C', text: 'Подготовка водителей легковых и грузовых автомобилей по утверждённой программе: теория, площадка и город.' },
+  { n: 1, x: 45.2, y: 52.6, title: 'Категория B', text: 'Подготовка водителей легковых автомобилей на механике и автомате: теория, площадка и город.' },
   { n: 2, x: 36.6, y: 34, title: 'Теория очно или онлайн', text: 'ПДД, устройство автомобиля, основы управления и первая помощь — в компьютерном классе или дистанционно.' },
   { n: 3, x: 88.4, y: 45, title: 'Гибкий график вождения', text: 'Утро, вечер или выходные — подстраиваемся под учёбу и работу.' },
   { n: 4, x: 18.3, y: 62.3, title: 'Отработка на площадке', text: 'Все упражнения экзамена отрабатываем на закрытой площадке до автоматизма.' },
-  { n: 5, x: 76.9, y: 62.3, title: 'Автомобиль на экзамен', text: 'Сдаёте экзамен в ГИБДД на той же машине, на которой учились.' },
+  { n: 5, x: 76.9, y: 62.3, title: 'Автомобиль на экзамен', text: 'Предоставление автомобиля на экзамен при пересдаче — 3 000 ₽.' },
   { n: 6, x: 7.8, y: 48, title: 'Сопровождение в ГИБДД', text: 'Помогаем с документами и записью на экзамен, сопровождаем до получения удостоверения.' },
 ];
 const STEPS = [
@@ -625,21 +749,20 @@ const REVIEWS = [
   { name: 'Матвей', cat: 'КАТ. B · МКПП', text: 'Перед каждым новым упражнением мы разбирали возможные ситуации. Учат не просто сдать экзамен, а безопасно ездить по городу.' },
   { name: 'Андрей', cat: 'КАТ. B · МКПП', text: 'Инструктор ни разу не повысил голос — в машине с ним спокойно. Терпеливо объяснял ошибки и шёл навстречу с графиком.' },
   { name: 'Екатерина', cat: 'КАТ. B · АКПП', text: 'Учат не только водить, но и видеть обстановку на дороге и чувствовать автомобиль. Появилась настоящая уверенность за рулём.' },
-  { name: 'Ярослав', cat: 'КАТ. C', text: 'Занятия организованы на высоком уровне. Получил все знания для уверенного вождения и уверенность в собственных силах.' },
 ];
 const DOCS = [
   { title: 'Основные документы', items: ['Лицензия на образовательную деятельность', 'Выписка из реестра лицензий', 'ОГРНИП', 'Заключение УМВД', 'Санитарно-эпидемиологическое заключение'] },
-  { title: 'Образовательные программы', items: ['Программа подготовки водителей категории «B»', 'Программа подготовки водителей категории «C»', 'Программа переподготовки с «B» на «C»'] },
-  { title: 'Учебные планы и расписание', items: ['Учебный план категории «B»', 'Учебный план категории «C»', 'Учебный план переобучения с «B» на «C»', 'Расписание теоретических занятий', 'Календарный учебный график'] },
+  { title: 'Образовательные программы', items: ['Программа подготовки водителей категории «B»'] },
+  { title: 'Учебные планы и расписание', items: ['Учебный план категории «B»', 'Расписание теоретических занятий', 'Календарный учебный график'] },
   { title: 'Локальные акты', items: ['Правила приёма обучающихся', 'Режим занятий обучающихся', 'Правила внутреннего распорядка', 'Положение об организации образовательного процесса', 'Положение о текущем контроле и аттестации', 'Положение о конфликте интересов'] },
   { title: 'Материально-техническое обеспечение', items: ['Материально-технические условия', 'Транспортные средства', 'Педагогический состав', 'Мастера производственного обучения'] },
 ];
-const BASE = { MKPP: 40000, AKPP: 43000 };
-const BASE_C = 65000, HOUR_C = 2000;
+const BASE = { MKPP: 40000, AKPP: 42000 };
+const EXTRA_PRICE = 2000;
 const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
 
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menuOpen: false, hs: 0, step: 0, cat: 'B', kpp: 'AKPP', extra: 0, pay: 1, qi: 0, picked: null, score: 0, qDone: false, rev: 0, sent: false, open: [true, false, false, false, false] };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menuOpen: false, hs: 0, step: 0, kpp: 'AKPP', extra: 0, pay: 1, qi: 0, picked: null, score: 0, qDone: false, rev: 1, sent: false, open: [false, false, false, false, false] };
   progRef = React.createRef(); glowRef = React.createRef(); bigRef = React.createRef(); carRef = React.createRef(); cursorGlowRef = React.createRef();
   componentDidMount() {
     this.onResize = () => this.setState({ w: window.innerWidth });
@@ -653,7 +776,7 @@ class Component extends DCLogic {
       if (e.pointerType && e.pointerType !== 'mouse') return;
       this.tx = e.clientX; this.ty = e.clientY;
       const t = e.target;
-      const off = !t.closest || t.closest('#top, #services, button, a, input, label, textarea, select, [role="button"]');
+      const off = !t.closest || t.closest('.site-address, .site-header, #top, #services, button, a, input, label, textarea, select, [role="button"]');
       this.to = off ? 0 : 1;
     };
     this.onLeave = () => { this.to = 0; };
@@ -667,13 +790,40 @@ class Component extends DCLogic {
     };
     this.raf = requestAnimationFrame(tick);
     window.addEventListener('scroll', this.onScroll, { passive: true });
-    this.timer = setInterval(() => { if ((this.props.reviewsAutoplay ?? true) && !this.hover) this.setState(s => ({ rev: (s.rev + 1) % REVIEWS.length })); }, 6000);
+    // Start the carousel only once its section is visible; reset on each entry.
+    this.reviewVisible = false;
+    this.startReviewTimer = () => {
+      clearInterval(this.timer);
+      if (this.reviewVisible) this.timer = setInterval(() => {
+        if ((this.props.reviewsAutoplay ?? true) && !this.hover) this.setState(s => ({ rev: (s.rev + 1) % REVIEWS.length }));
+      }, 6000);
+    };
+    this.checkReviewVisibility = () => {
+      const section = document.getElementById('reviews');
+      if (!section) return;
+      const r = section.getBoundingClientRect();
+      const visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= Math.min(120, r.height * .25);
+      if (visible === this.reviewVisible) return;
+      this.reviewVisible = visible;
+      this.setState({ rev: 1 });
+      this.startReviewTimer();
+    };
+    this.onReviewLink = e => {
+      if (e.target.closest && e.target.closest('a[href="#reviews"]')) {
+        this.setState({ rev: 1 });
+        this.startReviewTimer();
+      }
+    };
+    window.addEventListener('scroll', this.checkReviewVisibility, { passive: true });
+    window.addEventListener('resize', this.checkReviewVisibility);
+    document.addEventListener('click', this.onReviewLink);
+    this.checkReviewVisibility();
     if ('IntersectionObserver' in window) {
       this.io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; this.io.unobserve(e.target); } }), { threshold: 0.15 });
       document.querySelectorAll('[data-reveal]').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(28px)'; el.style.transition = 'opacity .7s ease, transform .7s ease'; this.io.observe(el); });
     }
   }
-  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('pointermove', this.onPtr); document.removeEventListener('mouseleave', this.onLeave); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); clearInterval(this.timer); this.io && this.io.disconnect(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('pointermove', this.onPtr); document.removeEventListener('mouseleave', this.onLeave); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); clearInterval(this.timer); window.removeEventListener('scroll', this.checkReviewVisibility); window.removeEventListener('resize', this.checkReviewVisibility); document.removeEventListener('click', this.onReviewLink); this.io && this.io.disconnect(); }
   heroMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     const mx = (e.clientX - r.left) / r.width - 0.5, my = (e.clientY - r.top) / r.height - 0.5;
@@ -699,7 +849,7 @@ class Component extends DCLogic {
       const on = i === s.step, done = i < s.step;
       return { ...st, n: i + 1, select: () => this.setState({ step: i }), btn: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, padding: '16px clamp(10px,1.6vw,20px)', borderRadius: 12, cursor: 'pointer', textAlign: 'left', transition: 'all .2s', minWidth: 0, background: on ? '#F5C518' : '#26262A', color: on ? '#1C1C1F' : (done ? '#F2F2F2' : '#9A9AA0'), border: on ? '1px solid #F5C518' : (done ? '1px solid rgba(245,197,24,0.5)' : '1px solid rgba(255,255,255,0.08)') } };
     });
-    const total = s.cat === 'B' ? BASE[s.kpp] + s.extra * 1500 : s.cat === 'C' ? BASE_C + s.extra * HOUR_C : 0;
+    const total = BASE[s.kpp] + s.extra * EXTRA_PRICE;
     const q = QUIZ[s.qi];
     const qOpts = q.o.map((t, i) => {
       const answered = s.picked !== null, isRight = i === q.a, isPicked = i === s.picked;
@@ -719,7 +869,7 @@ class Component extends DCLogic {
         p: { margin: 0, fontSize: 16, lineHeight: 1.6, fontWeight: on ? 600 : 500, color: on ? '#1F1800' : '#C9C9CE', flex: 1 },
         tag: { fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', color: on ? '#1C1C1F' : '#F5C518' } };
     });
-    const summary = s.cat === 'C' ? `Кат. C${s.extra ? ' · +' + s.extra + ' ч' : ''} · ${fmt(total)} ₽` : s.cat === 'B' ? `Кат. B · ${s.kpp === 'AKPP' ? 'АКПП' : 'МКПП'}${s.extra ? ' · +' + s.extra + ' ч' : ''} · ${fmt(total)} ₽` : (s.cat === 'C' ? 'Категория C' : 'Переподготовка B → C');
+    const summary = `Кат. B · ${s.kpp === 'AKPP' ? 'АКПП' : 'МКПП'}${s.extra ? ' · +' + s.extra + ' зан.' : ''} · ${fmt(total)} ₽${s.pay === 2 ? ' · 2 этапа' : ''}`;
     return {
       isMobile, isDesktop: !isMobile, menuOpen: isMobile && s.menuOpen,
       toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
@@ -732,15 +882,13 @@ class Component extends DCLogic {
       stepNext: () => this.setState(st => ({ step: Math.min(STEPS.length - 1, st.step + 1) })),
       roadFill: { position: 'absolute', left: 0, top: 0, bottom: 0, width: `calc(${pct}% * 0.92 + 4% + 90px)`, background: 'linear-gradient(90deg,rgba(245,197,24,0) 0%,rgba(245,197,24,0.3) calc(100% - 140px),rgba(245,197,24,0.16) calc(100% - 70px),rgba(245,197,24,0) 100%)', transition: 'width .6s cubic-bezier(.4,0,.2,1)' },
       markerStyle: { position: 'absolute', top: 12, left: `calc(${pct}% * 0.92 + 4% - 28px)`, transition: 'left .6s cubic-bezier(.4,0,.2,1)', filter: 'drop-shadow(0 0 12px rgba(245,197,24,0.8))', pointerEvents: 'none' },
-      catIsB: s.cat === 'B', catNotB: s.cat !== 'B', catHasCalc: s.cat !== 'BC', catIsBC: s.cat === 'BC',
-      setCatB: () => this.setState({ cat: 'B' }), setCatC: () => this.setState({ cat: 'C' }), setCatBC: () => this.setState({ cat: 'BC' }),
-      segCatB: this.seg(s.cat === 'B'), segCatC: this.seg(s.cat === 'C'), segCatBC: this.seg(s.cat === 'BC'),
+      catIsB: true, catHasCalc: true, segCatB: {...this.seg(true), textAlign: 'center', cursor: 'default'},
       setMKPP: () => this.setState({ kpp: 'MKPP' }), setAKPP: () => this.setState({ kpp: 'AKPP' }), segMKPP: this.seg(s.kpp === 'MKPP'), segAKPP: this.seg(s.kpp === 'AKPP'),
       extra: s.extra, setExtra: (e) => this.setState({ extra: +e.target.value }),
-      setPay1: () => this.setState({ pay: 1 }), setPay3: () => this.setState({ pay: 3 }), setPay6: () => this.setState({ pay: 6 }),
-      segPay1: this.seg(s.pay === 1), segPay3: this.seg(s.pay === 3), segPay6: this.seg(s.pay === 6),
-      pay: s.pay, isInstall: s.pay > 1, totalStr: fmt(total), monthlyStr: fmt(total / s.pay),
-      calcTitle: s.cat === 'B' ? `Категория B · ${s.kpp === 'AKPP' ? 'АКПП' : 'МКПП'}` : (s.cat === 'C' ? 'Категория C' : 'Переподготовка B → C'),
+      setPay1: () => this.setState({ pay: 1 }), setPay2: () => this.setState({ pay: 2 }),
+      segPay1: this.seg(s.pay === 1), segPay2: this.seg(s.pay === 2),
+      pay: s.pay, isInstall: s.pay > 1, totalStr: fmt(total), installmentStr: fmt(total / 2),
+      calcTitle: `Категория B · ${s.kpp === 'AKPP' ? 'АКПП' : 'МКПП'}`,
       quizRunning: !s.qDone, quizDone: s.qDone, qNum: s.qi + 1, qText: q.q, qOpts, qAnswered: s.picked !== null, qHint: q.h,
       qNext: () => this.setState(st => st.qi < QUIZ.length - 1 ? { qi: st.qi + 1, picked: null } : { qDone: true }),
       qReset: () => this.setState({ qi: 0, picked: null, score: 0, qDone: false }),
@@ -758,6 +906,9 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+(()=>{let a,b;const update=()=>{const x=document.querySelector('.site-address'),y=document.querySelector('.site-header');if(x&&y){document.documentElement.style.setProperty('--opening-header',Math.ceil(x.getBoundingClientRect().height+y.getBoundingClientRect().height)+'px');if(x!==a||y!==b){ro.disconnect();ro.observe(x);ro.observe(y);a=x;b=y;}}};const ro=new ResizeObserver(update);new MutationObserver(update).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',update);update();})();
 </script>
 </body>
 </html>
