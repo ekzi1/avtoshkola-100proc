@@ -46,7 +46,7 @@ input[type=range]{accent-color:#F5C518}
 .site-header{position:sticky;top:0;z-index:50;margin:0!important;font-family:Manrope,Arial,sans-serif}
 .site-header::before,.site-header::after,.site-address::before,.site-address::after{content:none!important}
 .contact-inner,.header-inner{--header-logo-width:62px;--header-cta-width:126px;--header-column-gap:clamp(12px,2vw,26px);max-width:1280px;margin:0 auto;padding-inline:clamp(16px,3vw,40px)}
-.contact-inner{display:grid;grid-template-columns:var(--header-logo-width) minmax(0,1fr) auto var(--header-cta-width);align-items:center;gap:var(--header-column-gap);padding-top:12px;padding-bottom:10px}
+.contact-inner{display:grid;grid-template-columns:var(--header-logo-width) minmax(0,1fr) auto var(--header-cta-width);align-items:center;gap:var(--header-column-gap);padding-top:7px;padding-bottom:5px}
 .contact-inner .brand-badge{gap:0;justify-self:start}
 .contact-inner .brand-symbol{width:62px}
 .contact-address,.contact-phone{font-family:Manrope,Arial,sans-serif;font-size:16px;line-height:1.45;font-weight:700;color:#F2F2F2}
@@ -54,14 +54,14 @@ input[type=range]{accent-color:#F5C518}
 .contact-phone{white-space:nowrap}
 .contact-signup{background:#F5C518;color:#0A0A0B;font-weight:800;font-size:13px;text-transform:uppercase;padding:12px 19px;border-radius:10px;white-space:nowrap;box-shadow:0 0 24px rgba(245,197,24,.35);text-align:center}
 .contact-signup:hover{background:#FFD84A;color:#0A0A0B}
-.header-inner{display:grid;grid-template-columns:var(--header-logo-width) minmax(0,1fr) var(--header-cta-width);column-gap:var(--header-column-gap);align-items:center;padding-top:10px;padding-bottom:18px}
+.header-inner{display:grid;grid-template-columns:var(--header-logo-width) minmax(0,1fr) var(--header-cta-width);column-gap:var(--header-column-gap);align-items:center;padding-top:6px;padding-bottom:12px}
 .header-nav{grid-column:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px clamp(12px,1.4vw,20px);font-family:Manrope,Arial,sans-serif;font-size:18px;font-weight:700;line-height:1.4;min-width:0}
 .header-nav a{white-space:nowrap;flex:none;color:#C9C9CE;letter-spacing:0;font:inherit}
 .header-nav a:hover,.contact-phone:hover{color:#F5C518!important}
 .hero-atmosphere{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,rgba(245,197,24,.13),transparent 66%);-webkit-mask-image:linear-gradient(to bottom,transparent 0px,transparent 110px,#000 40%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0px,transparent 110px,#000 40%,#000 76%,transparent 100%)}
 @media(max-width:900px){.header-nav{justify-content:center}.contact-address,.contact-phone{align-self:baseline}}
-@media(max-width:750px){.contact-inner,.header-inner{--header-column-gap:12px;--header-cta-width:108px}.contact-inner{gap:12px;padding-top:10px;padding-bottom:8px}.contact-address,.contact-phone{font-size:14px;align-self:baseline}.contact-signup{font-size:12px;padding:10px 12px}.header-nav{font-size:16px;gap:9px 20px}.header-inner{padding-top:8px;padding-bottom:14px}}
-@media(max-width:560px){.contact-inner{grid-template-columns:minmax(0,1fr) auto;gap:9px 14px}.contact-inner .brand-badge{grid-column:1;grid-row:1}.contact-inner .brand-symbol{width:53px}.contact-signup{grid-column:2;grid-row:1;justify-self:end}.contact-address,.contact-phone{grid-row:2;font-size:13px}.contact-address{grid-column:1}.contact-phone{grid-column:2;justify-self:end}.header-nav{font-size:15px;gap:8px 17px}.header-inner{display:flex;justify-content:center;padding-top:8px;padding-bottom:14px}}
+@media(max-width:750px){.contact-inner,.header-inner{--header-column-gap:12px;--header-cta-width:108px}.contact-inner{gap:12px;padding-top:6px;padding-bottom:4px}.contact-address,.contact-phone{font-size:14px;align-self:baseline}.contact-signup{font-size:12px;padding:10px 12px}.header-nav{font-size:16px;gap:9px 20px}.header-inner{padding-top:5px;padding-bottom:10px}}
+@media(max-width:560px){.contact-inner{grid-template-columns:minmax(0,1fr) auto;gap:9px 14px}.contact-inner .brand-badge{grid-column:1;grid-row:1}.contact-inner .brand-symbol{width:53px}.contact-signup{grid-column:2;grid-row:1;justify-self:end}.contact-address,.contact-phone{grid-row:2;font-size:13px}.contact-address{grid-column:1}.contact-phone{grid-column:2;justify-self:end}.header-nav{font-size:15px;gap:8px 17px}.header-inner{display:flex;justify-content:center;padding-top:5px;padding-bottom:10px}}
 
 /* Hero copy: full-width headline, a shared horizontal line for copy and actions. */
 .hero-copy{width:100%;margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.8vw,48px);row-gap:clamp(24px,2.7vw,34px);align-items:center}
@@ -101,7 +101,7 @@ input[type=range]{accent-color:#F5C518}
 .final-contact-bg{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,13,15,0.1),rgba(12,13,15,0.45) 45%,rgba(12,13,15,0.78) 100%),radial-gradient(40% 60% at 72% 62%,rgba(245,197,24,0.11),rgba(245,197,24,0) 72%)}
 .final-contact-car{position:absolute;right:-3%;bottom:-3%;width:min(58vw,820px);opacity:.32;filter:blur(1.6px) brightness(.6) saturate(.82);transform:scaleX(-1);pointer-events:none}
 .final-contact-car img{display:block;width:100%;height:auto}
-.final-contact-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(44px,5vw,76px) clamp(16px,4vw,40px) clamp(32px,4vw,40px);display:flex;flex-direction:column;gap:clamp(30px,4vw,44px)}
+.final-contact-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(28px,4vw,52px) clamp(16px,4vw,40px) clamp(28px,4vw,40px);display:flex;flex-direction:column;gap:clamp(30px,4vw,44px)}
 .final-contact-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:clamp(28px,5vw,72px);align-items:end}
 .final-contact-main{display:flex;flex-direction:column;gap:18px;max-width:620px}
 .final-contact-title{margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(28px,4.1vw,54px);line-height:1.04;letter-spacing:-0.04em;text-transform:uppercase}
